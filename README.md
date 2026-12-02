@@ -1,1 +1,1 @@
-# stylecart
+# college management
