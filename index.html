@@ -1,153 +1,437 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>StyleCart - Online Shopping</title>
-
+    <title>College Management System</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <!-- HEADER -->
+    <div class="background"></div>
+
     <header>
-
-        <div class="logo">
-            StyleCart
-        </div>
-
-        <nav>
-            <a href="#products">Products</a>
-            <a href="#cart">
-                Cart (<span id="cart-count">0</span>)
-            </a>
-            <a href="#checkout">Checkout</a>
+        <div class="logo">🎓 CMS</div>
+        <nav> 
+<a href="#attendance">Attendance</a>
+            <a href="#courses">Courses</a>
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+            <a href="#login">Login</a>
+<a href="#fees">Fees</a>
+<a href="#dashboard">Dashboard</a>
         </nav>
-
     </header>
 
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="tag">WELCOME TO DIGITAL EDUCATION</p>
 
-    <!-- HERO SECTION -->
-    <section class="hero">
+            <h1>College Management
+                <span>System</span>
+            </h1>
 
-        <h1>Welcome to StyleCart</h1>
+            <p class="description">
+                Manage Students, Teachers, Attendance,
+                Courses and Fees in one smart platform.
+            </p>
 
+            <a href="#features" class="btn">Explore Dashboard →</a>
+        </div>
+
+        <div class="hero-card">
+            <div class="cap">🎓</div>
+            <h2>Smart College</h2>
+            <p>Digital Campus Management</p>
+            <div class="stats">
+                <div><h3>500+</h3><p>Students</p></div>
+                <div><h3>40+</h3><p>Teachers</p></div>
+            </div>
+        </div>
+    </section>
+
+<!-- STUDENT MANAGEMENT SECTION -->
+<section class="student-section" id="students">
+
+    <h2>Student <span>Management</span></h2>
+    <p>Add and manage college student records</p>
+
+    <div class="student-container">
+
+        <div class="student-form">
+            <h3>➕ Add New Student</h3>
+
+            <form id="studentForm">
+
+                <label>Student Name</label>
+                <input type="text" id="studentName"
+                placeholder="Enter student name" required>
+
+                <label>Email Address</label>
+                <input type="email" id="studentEmail"
+                placeholder="Enter student email" required>
+
+                <label>Course Name</label>
+                <input type="text" id="studentCourse"
+                placeholder="Example: BCA" required>
+
+                <button type="submit" class="login-btn">
+                    Save Student
+                </button>
+
+                <p id="studentMessage"></p>
+            </form>
+        </div>
+
+        <div class="student-list">
+            <h3>📋 Student Records</h3>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</section><!-- TEACHER MANAGEMENT SECTION -->
+<section class="student-section" id="teachers">
+
+    <h2>Teacher <span>Management</span></h2>
+    <p>Add and manage college teachers</p>
+
+    <div class="student-container">
+
+        <div class="student-form">
+            <h3>➕ Add New Teacher</h3>
+
+            <form id="teacherForm">
+
+                <label>Teacher Name</label>
+                <input type="text" id="teacherName"
+                placeholder="Enter teacher name" required>
+
+                <label>Subject</label>
+                <input type="text" id="teacherSubject"
+                placeholder="Enter subject" required>
+
+                <button type="submit" class="login-btn">
+                    Save Teacher
+                </button>
+
+                <p id="teacherMessage"></p>
+            </form>
+        </div>
+
+        <div class="student-list">
+            <h3>📋 Teacher Records</h3>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Teacher Name</th>
+                            <th>Subject</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teacherTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</section><!-- COURSE MANAGEMENT SECTION -->
+<section class="student-section" id="courses">
+    <h2>Course <span>Management</span></h2>
+    <p>Add and manage college courses</p>
+
+    <div class="student-container">
+        <div class="student-form">
+            <h3>➕ Add New Course</h3>
+
+            <form id="courseForm">
+                <label>Course Name</label>
+                <input type="text" id="courseName" placeholder="Example: BCA" required>
+
+                <label>Course Duration</label>
+                <input type="text" id="courseDuration" placeholder="Example: 3 Years" required>
+
+                <label>Course Fees</label>
+                <input type="number" id="courseFees" placeholder="Enter course fees" min="0" step="0.01" required>
+
+                <button type="submit" class="login-btn">Save Course</button>
+                <p id="courseMessage"></p>
+            </form>
+        </div>
+
+        <div class="student-list">
+            <h3>📚 Course Records</h3>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Course Name</th>
+                            <th>Duration</th>
+                            <th>Fees</th>
+                        </tr>
+                    </thead>
+                    <tbody id="courseTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ATTENDANCE MANAGEMENT -->
+<section class="student-section" id="attendance">
+    <h2>Attendance <span>Management</span></h2>
+    <p>Manage student attendance records</p>
+
+    <div class="student-container">
+        <div class="student-form">
+            <h3>📋 Mark Attendance</h3>
+
+            <form id="attendanceForm">
+                <label>Student Name</label>
+                <input type="text" id="attendanceName"
+                       placeholder="Enter student name" required>
+
+                <label>Date</label>
+                <input type="date" id="attendanceDate" required>
+
+                <label>Status</label>
+                <select id="attendanceStatus" required>
+                    <option value="">Select Status</option>
+                    <option value="Present">Present</option>
+                    <option value="Absent">Absent</option>
+                </select>
+
+                <button type="submit" class="login-btn">
+                    Save Attendance
+                </button>
+
+                <p id="attendanceMessage"></p>
+            </form>
+        </div>
+
+        <div class="student-list">
+            <h3>📊 Attendance Records</h3>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Student Name</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEE MANAGEMENT -->
+<section class="student-section" id="fees">
+    <h2>Fee <span>Management</span></h2>
+    <p>Manage Student Fee Records</p>
+
+    <div class="student-container">
+        <div class="student-form">
+            <h3>💰 Add Student Fees</h3>
+
+            <form id="feesForm">
+                <label>Student Name</label>
+                <input type="text" id="feeStudentName"
+                       placeholder="Enter student name" required>
+
+                <label>Course Name</label>
+                <input type="text" id="feeCourse"
+                       placeholder="Enter course name" required>
+
+                <label>Total Fees</label>
+                <input type="number" id="totalFees"
+                       placeholder="Enter total fees" min="0.01" step="0.01" required>
+
+                <label>Paid Fees</label>
+                <input type="number" id="paidFees"
+                       placeholder="Enter paid fees" min="0" step="0.01" required>
+
+                <button type="submit" class="login-btn">
+                    Save Fees
+                </button>
+
+                <p id="feesMessage"></p>
+            </form>
+        </div>
+
+        <div class="student-list">
+            <h3>📊 Fee Records</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Student</th>
+                            <th>Course</th>
+                            <th>Total</th>
+                            <th>Paid</th>
+                            <th>Remaining</th>
+                        </tr>
+                    </thead>
+                    <tbody id="feesTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- LIVE ADMIN DASHBOARD -->
+<section class="student-section" id="dashboard">
+    <h2>Admin <span>Dashboard</span></h2>
+    <p>College Management System - Live Overview</p>
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-card">
+            <div>👨‍🎓</div>
+            <h3 id="totalStudents">0</h3>
+            <p>Total Students</p>
+        </div>
+
+        <div class="dashboard-card">
+            <div>👩‍🏫</div>
+            <h3 id="totalTeachers">0</h3>
+            <p>Total Teachers</p>
+        </div>
+
+        <div class="dashboard-card">
+            <div>📚</div>
+            <h3 id="totalCourses">0</h3>
+            <p>Total Courses</p>
+        </div>
+
+        <div class="dashboard-card">
+            <div>📊</div>
+            <h3 id="totalAttendance">0</h3>
+            <p>Attendance Records</p>
+        </div>
+
+        <div class="dashboard-card">
+            <div>💰</div>
+            <h3 id="totalFees">0</h3>
+            <p>Fee Records</p>
+        </div>
+
+    </div>
+</section>
+
+    <section class="features" id="features">
+        <h2>Our <span>Features</span></h2>
+        <p>Everything your college needs in one place</p>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div>👨‍🎓</div>
+                <h3>Student Management</h3>
+                <p>Manage student records easily.</p>
+            </div>
+
+            <div class="feature-card">
+                <div>👩‍🏫</div>
+                <h3>Teacher Management</h3>
+                <p>Manage teachers and departments.</p>
+            </div>
+
+            <div class="feature-card">
+                <div>📚</div>
+                <h3>Course Management</h3>
+                <p>Manage courses and subjects.</p>
+            </div>
+
+            <div class="feature-card">
+                <div>📊</div>
+                <h3>Attendance</h3>
+                <p>Track student attendance.</p>
+            </div>
+
+            <div class="feature-card">
+                <div>💰</div>
+                <h3>Fee Management</h3>
+                <p>Manage student fee records.</p>
+            </div>
+
+            <div class="feature-card">
+                <div>📢</div>
+                <h3>Notice Board</h3>
+                <p>Publish important announcements.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2>About Our <span>System</span></h2>
         <p>
-            Shop stylish fashion products at affordable prices.
+            College Management System is a digital platform
+            designed to simplify college administration
+            and improve educational management.
         </p>
-
     </section>
 
+    <footer>
+        <p>© 2026 College Management System | All Rights Reserved</p>
+    </footer>
+<!-- ADMIN LOGIN SECTION -->
+<section class="login-section" id="login">
+    <div class="login-container">
 
-    <!-- PRODUCTS -->
-    <section id="products" class="section">
+        <div class="login-icon">🔐</div>
 
-        <h2>Our Products</h2>
+        <h2>Admin <span>Login</span></h2>
 
-        <div id="product-list" class="product-grid">
+        <p>Welcome Back! Please login to your dashboard.</p>
 
-        </div>
+        <form id="loginForm">
 
-    </section>
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" id="email"
+                placeholder="Enter your email" required>
+            </div>
 
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password"
+                placeholder="Enter your password" required>
+            </div>
 
-    <!-- CART -->
-    <section id="cart" class="section">
-
-        <h2>Shopping Cart</h2>
-
-        <div id="cart-items">
-
-        </div>
-
-        <div class="cart-summary">
-
-            <h3>
-                Total: ₹<span id="cart-total">0</span>
-            </h3>
-
-        </div>
-
-    </section>
-
-
-    <!-- CHECKOUT -->
-    <section id="checkout" class="section">
-
-        <h2>Checkout</h2>
-
-        <form id="checkout-form">
-
-            <input
-                type="text"
-                id="name"
-                placeholder="Full Name"
-                required
-            >
-
-            <input
-                type="email"
-                id="email"
-                placeholder="Email Address"
-                required
-            >
-
-            <input
-                type="tel"
-                id="phone"
-                placeholder="Phone Number"
-                required
-            >
-
-            <textarea
-                id="address"
-                placeholder="Delivery Address"
-                required
-            ></textarea>
-
-            <select id="payment" required>
-
-                <option value="">
-                    Select Payment Method
-                </option>
-
-                <option>
-                    Cash on Delivery
-                </option>
-
-                <option>
-                    UPI
-                </option>
-
-                <option>
-                    Debit/Credit Card
-                </option>
-
-            </select>
-
-            <button type="submit">
-                Place Order
+            <button type="submit" class="login-btn">
+                Login to Dashboard →
             </button>
+
+            <p id="loginMessage"></p>
 
         </form>
 
-    </section>
+    </div>
+</section>
 
 
-    <!-- FOOTER -->
-    <footer>
-
-        <p>
-            © 2026 StyleCart | Mini E-Commerce Website
-        </p>
-
-    </footer>
-
-
-    <!-- JAVASCRIPT -->
     <script src="script.js"></script>
-
 </body>
 </html>
